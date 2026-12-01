@@ -1,0 +1,22 @@
+
+name: Sync to Private Deploy Repository
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source repository
+        uses: actions/checkout@v4
+
+      - name: Sync to private repository
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_REPO_TOKEN }}
+        run: |
+          git remote add deploy https://x-access-token:${DEPLOY_TOKEN}@github.com/tegarprasety0/sedot-wc-man-deploy.git
+          git push --force deploy HEAD:main
