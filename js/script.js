@@ -183,13 +183,6 @@ function sapaPengunjung() {
 
 }
 
-// Menampilkan tahun secara otomatis
-const elemenTahun = document.getElementById("tahun");
-
-if (elemenTahun) {
-    elemenTahun.textContent = new Date().getFullYear();
-}
-
 // Navigasi responsif: menu dropdown di layar kecil dan navigasi horizontal di desktop.
 const tombolMenu = document.getElementById("menuToggle");
 const menuNavigasi = document.getElementById("mainMenu");
